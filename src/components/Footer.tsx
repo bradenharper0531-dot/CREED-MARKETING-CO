@@ -1,5 +1,6 @@
 import React from 'react';
 import { Logo } from './Logo.tsx';
+import { MARKETS, CALC } from '../lib/route.ts';
 
 export function Footer() {
   return (
@@ -15,8 +16,8 @@ export function Footer() {
         </div>
         <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-muted">
           <a href="#pillars" className="hover:text-gold transition-colors">Pillars</a>
-          <a href="#markets" className="hover:text-gold transition-colors">Markets</a>
-          <a href="#calculator" className="hover:text-gold transition-colors">Calculator</a>
+          <a href={MARKETS} className="hover:text-gold transition-colors">Markets</a>
+          <a href={CALC} className="hover:text-gold transition-colors">Calculator</a>
           <a href="#how-it-works" className="hover:text-gold transition-colors">How It Works</a>
         </nav>
         <p className="font-mono text-xs text-ink-muted">© 2026 Creed Marketing</p>

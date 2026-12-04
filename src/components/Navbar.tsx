@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Logo } from './Logo.tsx';
 import { Menu, X, LogOut, LayoutDashboard, Calculator, DoorClosed } from 'lucide-react';
 import { useAuth, initials, ROLE_LABEL } from '../lib/auth.tsx';
-import { DASH, TRACK } from '../lib/route.ts';
+import { DASH, TRACK, MARKETS, CALC, useHash } from '../lib/route.ts';
 
 /* Signed-in account button + dropdown (desktop) */
 function AccountMenu() {
@@ -50,7 +50,7 @@ function AccountMenu() {
             <a href={TRACK} onClick={() => setOpen(false)} className={item}>
               <DoorClosed className="h-4 w-4 text-gold" /> Door tracker
             </a>
-            <a href="#calculator" onClick={() => setOpen(false)} className={item}>
+            <a href={CALC} onClick={() => setOpen(false)} className={item}>
               <Calculator className="h-4 w-4 text-gold" /> {profile.role === 'owner' ? 'Margin plan' : 'My growth plan'}
             </a>
             {profile.role === 'owner' && (
@@ -83,6 +83,8 @@ export function Navbar({ onApplyClick, onContactClick, onSignInClick }: NavbarPr
   const { profile, signOut } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const hash = useHash();
+  const isActive = (href: string) => (href.startsWith('#/') ? hash.startsWith(href) : hash === href);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -93,8 +95,8 @@ export function Navbar({ onApplyClick, onContactClick, onSignInClick }: NavbarPr
 
   const navLinks = [
     { name: 'Pillars', href: '#pillars' },
-    { name: 'Markets', href: '#markets' },
-    { name: 'Calculator', href: '#calculator' },
+    { name: 'Markets', href: MARKETS },
+    { name: 'Calculator', href: CALC },
     { name: 'How It Works', href: '#how-it-works' },
   ];
 
@@ -113,7 +115,8 @@ export function Navbar({ onApplyClick, onContactClick, onSignInClick }: NavbarPr
               <a
                 key={link.name}
                 href={link.href}
-                className="hover:text-gold transition-colors duration-200"
+                aria-current={isActive(link.href) ? 'page' : undefined}
+                className={`hover:text-gold transition-colors duration-200 ${isActive(link.href) ? 'text-gold' : ''}`}
               >
                 {link.name}
               </a>
@@ -181,7 +184,8 @@ export function Navbar({ onApplyClick, onContactClick, onSignInClick }: NavbarPr
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-ink-muted hover:text-gold py-1 transition-colors"
+                  aria-current={isActive(link.href) ? 'page' : undefined}
+                  className={`hover:text-gold py-1 transition-colors ${isActive(link.href) ? 'text-gold' : 'text-ink-muted'}`}
                 >
                   {link.name}
                 </a>
