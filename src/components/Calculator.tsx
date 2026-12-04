@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Calculator as CalcIcon, Lock, Eye } from 'lucide-react';
 import { Reveal } from './Reveal.tsx';
-import { MarketGrid } from './Markets.tsx';
 import { CALC_MARKETS } from '../data/markets.ts';
 import { rules, projector, money, num, autoDaysLeft } from '../lib/payPlan.ts';
 import { labelClass, numFieldClass, tableClass, numCell, bigCell } from '../lib/ui.ts';
@@ -254,18 +253,6 @@ export function Calculator() {
                   </div>
                 ))}
               </div>
-            </Box>
-
-            {/* ALL MARKETS */}
-            <Box tag="MARKETS" title="Every Market" full>
-              <p className="text-sm text-ink-muted">Leads, connect rate and rep pay for every market. Tap one to load it above. Missing numbers show a dash until they're confirmed.</p>
-              <MarketGrid
-                selected={m.name}
-                onPick={(name) => {
-                  const i = CALC_MARKETS.findIndex((x) => x.name === name);
-                  if (i >= 0) { pickMarket(i); document.getElementById('calc-market')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-                }}
-              />
             </Box>
 
             {/* INPUTS */}
