@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { MapPin } from 'lucide-react';
 import { Reveal } from './Reveal.tsx';
-import { MARKET_CARDS, type Industry } from '../data/markets.ts';
+import { MARKET_CARDS, CALC_MARKETS, type Industry } from '../data/markets.ts';
 import { trackSpotlight } from '../lib/spotlight.ts';
 
 type Filter = 'all' | Industry;
@@ -18,29 +17,18 @@ const INDUSTRY_TAG: Record<Industry, { label: string; className: string }> = {
   starlink: { label: 'STARLINK', className: 'text-ink-muted bg-surface-raised' },
 };
 
-export function Markets() {
+/* Every market as a card, with industry filters. Lives on the Calculator page under
+   "Choose a Market"; tapping a market that has calculator numbers loads it. */
+export function MarketGrid({ selected, onPick }: { selected?: string; onPick?: (name: string) => void }) {
   const [filter, setFilter] = useState<Filter>('all');
   const list = filter === 'all' ? MARKET_CARDS : MARKET_CARDS.filter((m) => m.industry === filter);
   const count = (id: Filter) => (id === 'all' ? MARKET_CARDS.length : MARKET_CARDS.filter((m) => m.industry === id).length);
+  const pickable = new Set(CALC_MARKETS.map((m) => m.name));
 
   return (
-    <section id="markets" className="w-full bg-[#080807] border-t border-line py-24 sm:py-32 px-6 sm:px-10 lg:px-16 text-ink">
-      <div className="max-w-[1400px] mx-auto">
-        <Reveal className="max-w-3xl mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] bg-gold-soft text-gold font-mono text-eyebrow font-medium uppercase mb-5">
-            <MapPin className="w-3 h-3" />
-            Markets
-          </div>
-          <h2 className="font-display text-display-xs sm:text-display-sm font-semibold text-ink">
-            Pick your market.
-          </h2>
-          <p className="mt-5 text-lede text-ink-muted">
-            Every market, its leads, its connect rate and what a rep earns per account. Missing numbers show a dash until they're confirmed.
-          </p>
-        </Reveal>
-
+    <div id="markets" className="grid gap-5">
         {/* Filter chips */}
-        <Reveal className="mb-8">
+        <div>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter markets by industry">
             {FILTERS.map((f) => {
               const active = filter === f.id;
@@ -59,21 +47,29 @@ export function Markets() {
               );
             })}
           </div>
-        </Reveal>
+        </div>
 
         {list.length === 0 ? (
           <div className="rounded-[10px] border border-dashed border-line p-10 text-center text-ink-muted">
             Pest control markets are posted soon. Apply now and tell us you're interested.
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
             {list.map((m, i) => {
               const tag = INDUSTRY_TAG[m.industry];
+              const canPick = !!onPick && pickable.has(m.name);
+              const isOn = selected === m.name;
               return (
                 <Reveal key={m.name} delay={(i % 3) * 80}>
                   <article
                     onPointerMove={trackSpotlight}
-                    className="spotlight h-full rounded-[10px] border border-line bg-surface p-6 hover:border-gold-deep transition-colors duration-300"
+                    onClick={canPick ? () => onPick!(m.name) : undefined}
+                    onKeyDown={canPick ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick!(m.name); } } : undefined}
+                    role={canPick ? 'button' : undefined}
+                    tabIndex={canPick ? 0 : undefined}
+                    aria-pressed={canPick ? isOn : undefined}
+                    title={canPick ? `Load ${m.name} into the calculator` : undefined}
+                    className={`spotlight h-full rounded-[10px] border bg-surface p-6 transition-colors duration-300 ${isOn ? 'border-gold' : 'border-line hover:border-gold-deep'} ${canPick ? 'cursor-pointer' : ''}`}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="font-display text-2xl font-semibold tracking-[0.04em] text-ink">{m.name}</h3>
@@ -110,7 +106,6 @@ export function Markets() {
             })}
           </div>
         )}
-      </div>
-    </section>
+    </div>
   );
 }

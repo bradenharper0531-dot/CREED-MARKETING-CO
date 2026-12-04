@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-/* Tiny hash router. Pages live under "#/…" (#/markets, #/calculator, #/dashboard,
+/* Tiny hash router. Pages live under "#/…" (#/calculator, #/dashboard,
    #/track); plain anchors (#pillars, #how-it-works) scroll within the home page.
    The site stays a single static page that any host can serve. */
 export function useHash() {
@@ -15,11 +15,11 @@ export function useHash() {
 
 export const DASH = '#/dashboard';
 export const TRACK = '#/track'; // the reps' door tracker
-export const MARKETS = '#/markets';
 export const CALC = '#/calculator';
 
-/* Old one-page links (#markets, #calculator) still land on the right page. */
-export const LEGACY: Record<string, string> = { '#markets': MARKETS, '#calculator': CALC };
+/* Old links (#markets, #calculator, #/markets) land on the Calculator page,
+   which now holds every market too. */
+export const LEGACY: Record<string, string> = { '#markets': CALC, '#/markets': CALC, '#calculator': CALC };
 
 export function go(hash: string) {
   window.location.hash = hash;

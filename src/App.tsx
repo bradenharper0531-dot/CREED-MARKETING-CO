@@ -6,7 +6,6 @@ import { Navbar } from './components/Navbar.tsx';
 import { Hero } from './components/Hero.tsx';
 import { Marquee } from './components/Marquee.tsx';
 import { Pillars } from './components/Pillars.tsx';
-import { Markets } from './components/Markets.tsx';
 import { Calculator } from './components/Calculator.tsx';
 import { HowItWorks } from './components/HowItWorks.tsx';
 import { Footer } from './components/Footer.tsx';
@@ -15,7 +14,7 @@ import { ContactModal } from './components/ContactModal.tsx';
 import { SignInModal } from './components/SignInModal.tsx';
 import { Dashboard } from './dashboard/Dashboard.tsx';
 import { Tracker } from './tracker/Tracker.tsx';
-import { useHash, DASH, TRACK, MARKETS, CALC, LEGACY } from './lib/route.ts';
+import { useHash, DASH, TRACK, CALC, LEGACY } from './lib/route.ts';
 
 export default function App() {
   const [isApplyOpen, setIsApplyOpen] = useState(false);
@@ -74,9 +73,7 @@ export default function App() {
       />
 
       <main className="flex-1">
-        {hash.startsWith(MARKETS) ? (
-          <div className="pt-6"><Markets /></div>
-        ) : hash.startsWith(CALC) ? (
+        {hash.startsWith(CALC) ? (
           <div className="pt-6"><Calculator /></div>
         ) : (
           <>

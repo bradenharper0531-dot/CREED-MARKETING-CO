@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Logo } from './Logo.tsx';
 import { Menu, X, LogOut, LayoutDashboard, Calculator, DoorClosed } from 'lucide-react';
 import { useAuth, initials, ROLE_LABEL } from '../lib/auth.tsx';
-import { DASH, TRACK, MARKETS, CALC, useHash } from '../lib/route.ts';
+import { DASH, TRACK, CALC, useHash } from '../lib/route.ts';
 
 /* Signed-in account button + dropdown (desktop) */
 function AccountMenu() {
@@ -95,7 +95,6 @@ export function Navbar({ onApplyClick, onContactClick, onSignInClick }: NavbarPr
 
   const navLinks = [
     { name: 'Pillars', href: '#pillars' },
-    { name: 'Markets', href: MARKETS },
     { name: 'Calculator', href: CALC },
     { name: 'How It Works', href: '#how-it-works' },
   ];
