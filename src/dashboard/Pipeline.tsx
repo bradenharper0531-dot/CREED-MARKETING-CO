@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { RefreshCw, Plus, Phone, Mail, AtSign } from 'lucide-react';
+import { RefreshCw, Plus, Phone, Mail, AtSign, Search, X } from 'lucide-react';
 import { supabase } from '../lib/supabase.ts';
 import { PageHead } from './Dashboard.tsx';
 import { STAGES, stageTone, PILLAR_LABEL, type Note, type Recruit, type Stage, type OwnerName } from './types.ts';
@@ -9,6 +9,17 @@ import { useAuth } from '../lib/auth.tsx';
 import { btn, btnDanger, btnGold, ChipButton, Empty, ErrorNote, Field, IndTag, input, Loading, Panel, Pill, SampleTag, Thread, TONE } from './ui.tsx';
 
 const CLOSED: Stage[] = ['signed', 'cold', 'not_fit'];
+/* Search box: name, email, Instagram, market, or phone (digits only, so
+   "801 555" finds (801) 555-1234). */
+function matches(r: Recruit, q: string) {
+  const t = q.trim().toLowerCase();
+  if (!t) return true;
+  const hay = [r.name, r.email, r.instagram, r.preferred_market].filter(Boolean).join(' ').toLowerCase();
+  if (t.split(/\s+/).every((w) => hay.includes(w))) return true;
+  const digits = t.replace(/\D/g, '');
+  return digits.length >= 3 && (r.phone ?? '').replace(/\D/g, '').includes(digits);
+}
+
 const isOverdue = (r: Recruit) => !!r.next_follow_up && r.next_follow_up < ymd(new Date()) && !CLOSED.includes(r.stage);
 
 export function Pipeline() {
@@ -23,6 +34,7 @@ export function Pipeline() {
   const [drag, setDrag] = useState<string | null>(null);
   const [over, setOver] = useState<Stage | null>(null);
   const [open, setOpen] = useState<string | 'new' | null>(null);
+  const [q, setQ] = useState('');
 
   const load = useCallback(async () => {
     if (!supabase) return;
@@ -53,11 +65,15 @@ export function Pipeline() {
 
   if (!items) return <Loading />;
 
-  const shown = items.filter((r) => owner === 'all' || r.owner_name === owner);
-  const overdue = shown.filter(isOverdue).length;
-  const newCount = shown.filter((r) => r.stage === 'new').length;
-  const sideCount = shown.filter((r) => r.stage === 'cold' || r.stage === 'not_fit').length;
-  const cols = STAGES.filter((s) => !s.side || showSide);
+  const mine = items.filter((r) => owner === 'all' || r.owner_name === owner);
+  const overdue = mine.filter(isOverdue).length;
+  const newCount = mine.filter((r) => r.stage === 'new').length;
+  const sideCount = mine.filter((r) => r.stage === 'cold' || r.stage === 'not_fit').length;
+  const searching = q.trim().length > 0;
+  const shown = searching ? mine.filter((r) => matches(r, q)) : mine;
+  // a search also looks in "went cold / not a fit", so nobody is hidden from it
+  const sideOn = showSide || (searching && shown.some((r) => r.stage === 'cold' || r.stage === 'not_fit'));
+  const cols = STAGES.filter((s) => !s.side || sideOn);
 
   async function move(id: string, stage: Stage) {
     const r = items!.find((x) => x.id === id);
@@ -98,7 +114,26 @@ export function Pipeline() {
         <ChipButton on={showSide} onClick={() => setShowSide((s) => !s)}>
           {showSide ? 'Hide' : 'Show'} went cold / not a fit <span className="font-mono text-xs opacity-70">{sideCount}</span>
         </ChipButton>
-        <div className="ml-auto flex items-center gap-3 text-sm">
+        <label className="relative ml-auto w-full sm:w-64 order-last sm:order-none">
+          <span className="sr-only">Search recruits</span>
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Escape') setQ(''); }}
+            placeholder="Search name, phone or email"
+            className={`${input} rounded-full pl-9 pr-8 [&::-webkit-search-cancel-button]:hidden`}
+          />
+          {searching && (
+            <button type="button" onClick={() => setQ('')} aria-label="Clear search"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-ink-muted hover:text-gold cursor-pointer">
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </label>
+        <div className="flex items-center gap-3 text-sm">
+          {searching && <span className="text-ink-muted">{shown.length} match{shown.length === 1 ? '' : 'es'}</span>}
           {newCount > 0 && <span className="font-semibold text-gold">{newCount} new</span>}
           {overdue > 0 && <span className="font-semibold text-[#d9705f]">{overdue} follow-up{overdue > 1 ? 's' : ''} overdue</span>}
           <button onClick={load} className={btn} aria-label="Refresh"><RefreshCw className="h-4 w-4" /></button>
@@ -124,7 +159,7 @@ export function Pipeline() {
                   <span className="font-mono text-sm text-ink-muted">{list.length}</span>
                 </div>
                 <div className="grid content-start gap-2 p-2.5">
-                  {list.length === 0 && <p className="p-2 text-xs text-ink-muted">Drop a card here.</p>}
+                  {list.length === 0 && <p className="p-2 text-xs text-ink-muted">{searching ? 'No matches here.' : 'Drop a card here.'}</p>}
                   {list.map((r) => {
                     const n = latest.get(r.id);
                     return (
@@ -182,7 +217,7 @@ export function Pipeline() {
         </div>
       ) : (
         <div className="overflow-x-auto rounded-[10px] border border-line bg-surface">
-          {shown.length === 0 ? <div className="p-4"><Empty>No recruits yet.</Empty></div> : (
+          {shown.length === 0 ? <div className="p-4"><Empty>{searching ? `No one matches "${q.trim()}".` : 'No recruits yet.'}</Empty></div> : (
             <table className="w-full text-sm tabular">
               <thead className="text-left text-[11px] uppercase tracking-[0.08em] text-ink-muted">
                 <tr className="[&>th]:px-3 [&>th]:py-2.5 [&>th]:font-semibold border-b border-line">
@@ -190,7 +225,7 @@ export function Pipeline() {
                 </tr>
               </thead>
               <tbody>
-                {shown.filter((r) => showSide || !['cold', 'not_fit'].includes(r.stage)).map((r) => (
+                {shown.filter((r) => sideOn || !['cold', 'not_fit'].includes(r.stage)).map((r) => (
                   <tr key={r.id} onClick={() => setOpen(r.id)} className="cursor-pointer border-b border-line hover:bg-surface-raised [&>td]:whitespace-nowrap [&>td]:px-3 [&>td]:py-2.5">
                     <td className="font-semibold">{r.name} {r.is_sample && <SampleTag />}</td>
                     <td><Pill tone={stageTone[r.stage]}>{STAGES.find((s) => s.id === r.stage)?.label}</Pill></td>
