@@ -34,5 +34,4 @@ export const MARKET_CARDS: MarketCard[] = [
     pace: m.paceTiers?.map((t) => t.l),
   })),
   { name: 'Wyoming', industry: 'fiber', provider: null, leads: null, connect: null, pay: null },
-  { name: 'Starlink', industry: 'starlink', provider: 'Starlink', leads: null, connect: null, pay: '$100 / $175 / $250 by tier' },
 ];

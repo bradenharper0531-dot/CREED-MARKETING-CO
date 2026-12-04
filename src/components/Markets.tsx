@@ -10,7 +10,6 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'fiber', label: 'Fiber' },
   { id: 'pest', label: 'Pest control' },
-  { id: 'starlink', label: 'Starlink' },
 ];
 
 const INDUSTRY_TAG: Record<Industry, { label: string; className: string }> = {
