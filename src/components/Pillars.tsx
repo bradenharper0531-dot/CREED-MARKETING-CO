@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dumbbell, Sun, Brain, TrendingUp, Diamond } from 'lucide-react';
+import { Dumbbell, Sun, Brain, TrendingUp, Diamond, Users } from 'lucide-react';
 import { Reveal } from './Reveal.tsx';
 import { trackSpotlight } from '../lib/spotlight.ts';
 
@@ -72,6 +72,28 @@ export function Pillars() {
             );
           })}
         </div>
+
+        {/* Who you surround yourself with */}
+        <Reveal className="mt-16">
+          <div className="grid gap-6 rounded-[10px] border border-gold-deep/50 bg-gold-soft/40 p-6 sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:gap-12 lg:items-center">
+            <div>
+              <p className="inline-flex items-center gap-2 font-mono text-eyebrow text-gold uppercase mb-4">
+                <Users className="w-3.5 h-3.5" /> Your circle
+              </p>
+              <h3 className="font-display text-2xl sm:text-3xl font-semibold text-ink">
+                You become who you surround yourself with.
+              </h3>
+            </div>
+            <div className="grid gap-4 text-[15px] leading-relaxed text-ink-muted">
+              <p>
+                Nobody builds all four pillars alone. At Creed you train, knock and grow alongside like-minded people who hold the same standard, so the early mornings are shared, the wins get celebrated and the hard days don't last.
+              </p>
+              <p>
+                That's the synergy we build on purpose: everyone sharpening everyone, so the team grows faster together than any one person could on their own.
+              </p>
+            </div>
+          </div>
+        </Reveal>
 
         {/* A day in the life */}
         <Reveal className="mt-16">
