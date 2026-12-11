@@ -10,6 +10,8 @@
             letter-spacing) instead of in, and the leading closes below 1
             so stacked lines read as one block.
    Text:    Manrope — everything you read.
+   Accent:  Instrument Serif italic — one or two words per headline, in
+            normal case, the human hand against the condensed caps.
    Numbers: JetBrains Mono — every dollar figure, count, percentage and
             section tag, with tabular numerals so columns line up.
    ------------------------------------------------------------------ */
@@ -17,6 +19,7 @@
   --font-display: "Oswald", "Arial Narrow", sans-serif;
   --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
 
   /* Surfaces — borders, not shadows, separate them */
   --color-bg: #0b0b0a;
@@ -146,6 +149,16 @@
     transform: none;
   }
 
+  /* Section index rule draws in from the left as its block is revealed */
+  .eyebrow-rule {
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s;
+  }
+  [data-shown="true"] .eyebrow-rule {
+    transform: scaleX(1);
+  }
+
   /* Mouse spotlight — a soft gold light that follows the cursor inside a card.
      --mx / --my are written by trackSpotlight() in src/lib/spotlight.ts */
   .spotlight {
@@ -169,6 +182,18 @@
 }
 
 @layer utilities {
+  /* The serif accent inside an Oswald headline: italic, normal case, a touch
+     larger so its x-height sits with the caps. */
+  .accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: -0.005em;
+    font-size: 1.12em;
+    line-height: 0.8;
+    padding-right: 0.04em;
+  }
   .tabular {
     font-variant-numeric: tabular-nums;
   }
@@ -185,5 +210,9 @@
   }
   .animate-marquee {
     animation: none;
+  }
+  .eyebrow-rule {
+    transform: none;
+    transition: none;
   }
 }

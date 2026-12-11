@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
 import { Reveal } from './Reveal.tsx';
+import { Eyebrow } from './Eyebrow.tsx';
+import { Wordmark } from './Wordmark.tsx';
 import { trackSpotlight } from '../lib/spotlight.ts';
 
 interface HowItWorksProps {
@@ -27,15 +28,12 @@ export function HowItWorks({ onApplyClick }: HowItWorksProps) {
   ];
 
   return (
-    <section id="how-it-works" className="w-full bg-[#080807] border-t border-line py-24 sm:py-32 px-6 sm:px-10 lg:px-16 text-ink">
+    <section id="how-it-works" className="w-full overflow-hidden bg-[#080807] border-t border-line pt-24 sm:pt-32 pb-0 px-6 sm:px-10 lg:px-16 text-ink">
       <div className="max-w-[1400px] mx-auto">
         <Reveal className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] bg-gold-soft text-gold font-mono text-eyebrow font-medium uppercase mb-5">
-            <ArrowRight className="w-3 h-3" />
-            How It Works
-          </div>
+          <Eyebrow index="02" className="mb-6">How It Works</Eyebrow>
           <h2 className="font-display text-display-xs sm:text-display-sm font-semibold text-ink">
-            Three steps in.
+            Three steps <span className="accent text-gold">in.</span>
           </h2>
         </Reveal>
 
@@ -63,7 +61,7 @@ export function HowItWorks({ onApplyClick }: HowItWorksProps) {
             className="spotlight p-8 sm:p-12 rounded-[10px] bg-surface border border-line flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8"
           >
             <div>
-              <h3 className="font-display text-display-xs font-semibold text-ink">Become more with Creed.</h3>
+              <h3 className="font-display text-display-xs font-semibold text-ink">Become <span className="accent text-gold">more</span> with Creed.</h3>
               <p className="text-[15px] text-ink-muted mt-3">Two-minute application. Tell us which pillar you most want to grow.</p>
             </div>
             <button
@@ -74,6 +72,8 @@ export function HowItWorks({ onApplyClick }: HowItWorksProps) {
             </button>
           </div>
         </Reveal>
+
+        <Wordmark />
       </div>
     </section>
   );

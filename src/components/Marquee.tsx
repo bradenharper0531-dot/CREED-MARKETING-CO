@@ -12,7 +12,7 @@ export function Marquee() {
         <span key={i} className="flex items-center">
           <span className="px-6 font-display text-2xl sm:text-3xl font-semibold uppercase tracking-[0.06em] text-ink whitespace-nowrap">
             {item === 'Where your creed starts' ? (
-              <>Where your <span className="text-gold">creed</span> starts</>
+              <>Where your <span className="accent text-gold">creed</span> starts</>
             ) : (
               item
             )}

@@ -4,6 +4,7 @@ import { CursorGlow } from './components/CursorGlow.tsx';
 import { SmokeField } from './components/SmokeField.tsx';
 import { Navbar } from './components/Navbar.tsx';
 import { Hero } from './components/Hero.tsx';
+import { Grain } from './components/Grain.tsx';
 import { Marquee } from './components/Marquee.tsx';
 import { Pillars } from './components/Pillars.tsx';
 import { Calculator } from './components/Calculator.tsx';
@@ -63,6 +64,7 @@ export default function App() {
       {/* Global motion: scroll progress bar + cursor-following glow */}
       <ScrollProgress />
       <CursorGlow />
+      <Grain />
       <SmokeField />
 
       {/* Top Navigation */}

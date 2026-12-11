@@ -37,19 +37,13 @@ export function Hero({ onApplyClick, onSeePathClick }: HeroProps) {
 
       <div className="max-w-[1400px] w-full mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
         <div className="max-w-4xl">
-          {/* Tagline badge */}
-          <Reveal className="mb-6 sm:mb-7 inline-block">
-            <div className="relative p-[1px] rounded-full overflow-hidden group">
-              {/* Gradient border ring with gold on the left */}
-              <div className="absolute inset-0 rounded-full bg-gradient-to-r from-gold via-gold/40 to-white/10 opacity-90 group-hover:opacity-100 transition-opacity" />
-
-              {/* Inner capsule content */}
-              <div className="relative flex items-center gap-3 px-4 py-2 rounded-full bg-well/80 backdrop-blur-md">
-                <span className="font-mono text-eyebrow font-medium text-ink uppercase">
-                  Relentless Refinement <span className="ml-1 align-[-1px] text-[16px] leading-none text-gold">∞</span>
-                </span>
-              </div>
-            </div>
+          {/* Tagline */}
+          <Reveal className="mb-6 sm:mb-8">
+            <p className="flex items-center gap-3 font-mono text-eyebrow uppercase text-ink-muted">
+              <span className="text-[16px] leading-none text-gold">∞</span>
+              <span aria-hidden="true" className="eyebrow-rule h-px w-10 bg-gold/60" />
+              <span className="text-ink">Relentless Refinement</span>
+            </p>
           </Reveal>
 
           {/* Main Headline */}
@@ -62,7 +56,7 @@ export function Hero({ onApplyClick, onSeePathClick }: HeroProps) {
                 Become who you
               </span>
               <span className="block">
-                said you'd <span className="text-gold">be.</span>
+                said you'd <span className="accent text-gold">be.</span>
               </span>
             </h1>
           </Reveal>

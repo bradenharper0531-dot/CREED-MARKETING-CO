@@ -1,6 +1,8 @@
 import React from 'react';
-import { Dumbbell, Sun, Brain, TrendingUp, Diamond, Users } from 'lucide-react';
+import { Dumbbell, Sun, Brain, TrendingUp, Users } from 'lucide-react';
 import { Reveal } from './Reveal.tsx';
+import { Eyebrow } from './Eyebrow.tsx';
+import { ScrollFillText } from './ScrollFillText.tsx';
 import { trackSpotlight } from '../lib/spotlight.ts';
 
 export function Pillars() {
@@ -36,18 +38,16 @@ export function Pillars() {
   return (
     <section id="pillars" className="w-full bg-bg py-24 sm:py-32 px-6 sm:px-10 lg:px-16 text-ink">
       <div className="max-w-[1400px] mx-auto">
-        <Reveal className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] bg-gold-soft text-gold font-mono text-eyebrow font-medium uppercase mb-5">
-            <Diamond className="w-3 h-3" />
-            The Creed
-          </div>
+        <Reveal className="max-w-3xl mb-6">
+          <Eyebrow index="01" className="mb-6">The Creed</Eyebrow>
           <h2 className="font-display text-display-xs sm:text-display-sm font-semibold text-ink">
-            Sales is the vehicle. Becoming more is the point.
+            Sales is the vehicle. Becoming more is the <span className="accent text-gold">point.</span>
           </h2>
-          <p className="mt-5 text-lede text-ink-muted">
-            Creed is a self-development group. Door-to-door sales forces discipline, confidence, resilience and communication — so we use it to build people physically, spiritually, mentally and financially. The money is one of four results, not the whole point.
-          </p>
         </Reveal>
+        <ScrollFillText
+          className="mb-16 max-w-3xl text-lede lg:text-lede-lg"
+          text="Creed is a self-development group. Door-to-door sales forces discipline, confidence, resilience and communication — so we use it to build people physically, spiritually, mentally and financially. The money is one of four results, not the whole point."
+        />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {pillars.map((pillar, i) => {
@@ -81,7 +81,7 @@ export function Pillars() {
                 <Users className="w-3.5 h-3.5" /> Your circle
               </p>
               <h3 className="font-display text-2xl sm:text-3xl font-semibold text-ink">
-                You become who you surround yourself with.
+                You become who you <span className="accent text-gold">surround</span> yourself with.
               </h3>
             </div>
             <div className="grid gap-4 text-[15px] leading-relaxed text-ink-muted">
